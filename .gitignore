@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# dataset lives outside the repo (symlink)
+data/iwildcam_v2.0
