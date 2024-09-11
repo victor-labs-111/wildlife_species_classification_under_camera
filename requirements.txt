@@ -1,0 +1,7 @@
+torch
+torchvision
+wilds
+pandas
+matplotlib
+pillow
+jupyter
