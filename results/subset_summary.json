@@ -1,0 +1,84 @@
+{
+  "n_species": 22,
+  "species_counts": [
+    {
+      "split": "id_test",
+      "images": 1943,
+      "sequences": 659,
+      "classes": 22,
+      "cameras": 68
+    },
+    {
+      "split": "id_val",
+      "images": 1490,
+      "sequences": 508,
+      "classes": 22,
+      "cameras": 74
+    },
+    {
+      "split": "test",
+      "images": 9789,
+      "sequences": 3341,
+      "classes": 22,
+      "cameras": 32
+    },
+    {
+      "split": "train",
+      "images": 9429,
+      "sequences": 5910,
+      "classes": 22,
+      "cameras": 121
+    },
+    {
+      "split": "val",
+      "images": 3889,
+      "sequences": 1311,
+      "classes": 21,
+      "cameras": 19
+    }
+  ],
+  "empty_probes": [
+    {
+      "split": "id_test",
+      "images": 598,
+      "cameras": 106
+    },
+    {
+      "split": "test",
+      "images": 600,
+      "cameras": 26
+    }
+  ],
+  "camera_audit": {
+    "val": {
+      "cameras": 19,
+      "shared_with_train": 0
+    },
+    "test": {
+      "cameras": 45,
+      "shared_with_train": 0
+    },
+    "id_val": {
+      "cameras": 74,
+      "shared_with_train": 74
+    },
+    "id_test": {
+      "cameras": 156,
+      "shared_with_train": 74
+    },
+    "val_test_shared": 0
+  },
+  "rules": {
+    "MIN_TRAIN_IMAGES": 1000,
+    "MIN_TRAIN_CAMERAS": 5,
+    "NON_SPECIES": [
+      "empty",
+      "motorcycle"
+    ],
+    "TRAIN_CAP_PER_CLASS": 450,
+    "TRAIN_PER_SEQUENCE": 2,
+    "EVAL_PER_SEQUENCE": 3,
+    "EMPTY_PROBES_PER_SIDE": 600,
+    "SEED": 0
+  }
+}

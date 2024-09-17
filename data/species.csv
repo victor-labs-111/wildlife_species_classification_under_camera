@@ -1,0 +1,23 @@
+label,y,category_id,name,train_images,train_cameras
+0,146,372,meleagris ocellata,10267,21
+1,147,374,crax rubra,7534,28
+2,1,2,tayassu pecari,4078,10
+3,116,317,cephalophus nigrifrons,4023,16
+4,2,3,dasyprocta punctata,3986,21
+5,8,10,leopardus pardalis,3584,32
+6,153,380,mazama temama,3177,23
+7,4,6,puma concolor,3091,24
+8,145,371,urocyon cinereoargenteus,2740,21
+9,36,96,aepyceros melampus,2642,43
+10,149,376,tapirus bairdii,2401,20
+11,15,24,panthera onca,1966,23
+12,52,115,madoqua guentheri,1913,48
+13,24,71,bos taurus,1751,38
+14,148,375,agouti paca,1709,16
+15,48,111,equus quagga,1545,35
+16,33,91,cricetomys gambianus,1530,15
+17,47,110,syncerus caffer,1444,19
+18,89,243,didelphis sp,1428,17
+19,32,90,loxodonta africana,1246,36
+20,152,379,leptotila plumbeiceps,1150,14
+21,49,112,giraffa camelopardalis,1042,37
