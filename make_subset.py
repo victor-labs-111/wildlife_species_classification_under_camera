@@ -30,7 +30,22 @@ def load_metadata():
     # y is 99999 for some categories in categories.csv, use category_id
     meta["name"] = meta.category_id.map(dict(zip(cats.category_id, cats.name)))
     meta = meta.rename(columns={"location_remapped": "camera"})
+    check_against_wilds(meta)
     return meta
+
+
+def check_against_wilds(meta):
+    # official splits come from the wilds package, make sure the csv agrees
+    from wilds import get_dataset
+
+    ds = get_dataset("iwildcam", root_dir=str(DATA_DIR.parent), download=False)
+    assert ds.version == "2.0", ds.version
+    inv = {v: k for k, v in ds.split_dict.items()}
+    split = np.array([inv[s] for s in ds.split_array])
+    loc = ds.metadata_array[:, ds.metadata_fields.index("location")].numpy()
+    assert (split == meta.split.values).all()
+    assert (ds.y_array.numpy() == meta.y.values).all()
+    assert (loc == meta.camera.values).all()
 
 
 def pick_species(meta):
