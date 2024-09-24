@@ -20,6 +20,7 @@ TRAIN_CAP_PER_CLASS = 450
 TRAIN_PER_SEQUENCE = 2
 EVAL_PER_SEQUENCE = 3
 EMPTY_PROBES_PER_SIDE = 600  # empty frames from familiar / unseen cameras
+PROBES_PER_SEQUENCE = 2
 
 EVAL_SPLITS = ("val", "test", "id_val", "id_test")
 
@@ -90,10 +91,16 @@ def build_subset(meta, seed=SEED):
     out["role"] = "species"
     out["label"] = out.y.map(to_label)
 
-    # empty frames, kept seperately: background only, no animal
+    # empty frames, kept separately: background only, no animal.
+    # familiar = id_val/id_test frames from cameras that are in OUR training
+    # subset (not just the official train split), unseen = test frames from
+    # the cameras in the species test subset. id splits have few empties at
+    # our cameras -> pool both and take 2 per burst
     probes = []
-    for s in ("id_test", "test"):
-        e = per_sequence(meta[(meta.split == s) & (meta.name == "empty")], 1, rng)
+    for splits, ref in ((("id_val", "id_test"), "train"), (("test",), "test")):
+        cams = set(out[out.split == ref].camera)
+        e = meta[meta.split.isin(splits) & (meta.name == "empty") & meta.camera.isin(cams)]
+        e = per_sequence(e, PROBES_PER_SEQUENCE, rng)
         probes.append(e.head(EMPTY_PROBES_PER_SIDE))
     probes = pd.concat(probes)
     probes["role"] = "empty_probe"
@@ -106,14 +113,18 @@ def build_subset(meta, seed=SEED):
     return out, species
 
 
-def camera_audit(sub):
-    sp = sub[sub.role == "species"]
-    train_cams = set(sp[sp.split == "train"].camera)
+def camera_audit(sub, meta):
+    # overlap with the full official train split AND with the train images we use
+    full_train = set(meta[meta.split == "train"].camera)
+    our_train = set(sub[sub.split == "train"].camera)
     audit = {}
-    for s in EVAL_SPLITS:
-        cams = set(sub[sub.split == s].camera)
-        audit[s] = {"cameras": len(cams), "shared_with_train": len(cams & train_cams)}
-    audit["val_test_shared"] = len(set(sub[sub.split == "val"].camera) & set(sub[sub.split == "test"].camera))
+    for (s, role), d in sub[sub.split != "train"].groupby(["split", "role"]):
+        cams = set(d.camera)
+        audit[f"{s}/{role}"] = {"cameras": len(cams),
+                                "in_official_train": len(cams & full_train),
+                                "in_our_train": len(cams & our_train)}
+    sp = sub[sub.role == "species"]
+    audit["val_test_shared"] = len(set(sp[sp.split == "val"].camera) & set(sp[sp.split == "test"].camera))
     return audit
 
 
@@ -122,10 +133,11 @@ def main():
     sub, species = build_subset(meta)
     # print(sub.groupby(['split', 'role']).size())
 
-    audit = camera_audit(sub)
+    audit = camera_audit(sub, meta)
     # OOD splits must not have any training camera
-    assert audit["val"]["shared_with_train"] == 0
-    assert audit["test"]["shared_with_train"] == 0
+    for k, v in audit.items():
+        if k.startswith(("val/", "test/")):
+            assert v["in_official_train"] == 0, k
     assert audit["val_test_shared"] == 0
 
     Path("data").mkdir(exist_ok=True)
@@ -140,7 +152,9 @@ def main():
     print(f"{len(species)} species")
     print(counts.to_string())
     print("empty probes:\n" + pr.to_string())
-    print("camera audit:", audit)
+    print("camera audit:")
+    for k, v in audit.items():
+        print(f"  {k}: {v}")
 
     Path("results").mkdir(exist_ok=True)
     summary = {
@@ -151,7 +165,8 @@ def main():
         "rules": dict(MIN_TRAIN_IMAGES=MIN_TRAIN_IMAGES, MIN_TRAIN_CAMERAS=MIN_TRAIN_CAMERAS,
                       NON_SPECIES=NON_SPECIES, TRAIN_CAP_PER_CLASS=TRAIN_CAP_PER_CLASS,
                       TRAIN_PER_SEQUENCE=TRAIN_PER_SEQUENCE, EVAL_PER_SEQUENCE=EVAL_PER_SEQUENCE,
-                      EMPTY_PROBES_PER_SIDE=EMPTY_PROBES_PER_SIDE, SEED=SEED),
+                      EMPTY_PROBES_PER_SIDE=EMPTY_PROBES_PER_SIDE,
+                      PROBES_PER_SEQUENCE=PROBES_PER_SEQUENCE, SEED=SEED),
     }
     with open("results/subset_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
