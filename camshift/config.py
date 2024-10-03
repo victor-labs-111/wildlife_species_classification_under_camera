@@ -21,3 +21,14 @@ TRAIN_PER_SEQUENCE = 2
 EVAL_PER_SEQUENCE = 3
 EMPTY_PROBES_PER_SIDE = 600  # empty frames from familiar / unseen cameras
 PROBES_PER_SEQUENCE = 2
+
+FEAT_DIR = ROOT / "features"
+
+# backbones (timm ports on the HF hub, revision pinned)
+BACKBONES = {
+    "resnet50": {
+        "timm_name": "resnet50.tv2_in1k",
+        "revision": "f2a8587ea6b4a3a1d84450bcc2561b07952daae2",
+        "kwargs": {},
+    },
+}

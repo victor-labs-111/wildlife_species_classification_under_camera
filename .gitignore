@@ -1,5 +1,9 @@
 __pycache__/
 *.pyc
+.venv/
 .ipynb_checkpoints/
-# dataset lives outside the repo (symlink)
+.pytest_cache/
+.DS_Store
+# dataset (symlink or folder) and extracted features stay local
 data/iwildcam_v2.0
+features
