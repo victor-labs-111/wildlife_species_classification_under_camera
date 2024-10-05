@@ -23,6 +23,7 @@ EMPTY_PROBES_PER_SIDE = 600  # empty frames from familiar / unseen cameras
 PROBES_PER_SEQUENCE = 2
 
 FEAT_DIR = ROOT / "features"
+IMG_SIZE = 224
 
 # backbones (timm ports on the HF hub, revision pinned)
 BACKBONES = {
