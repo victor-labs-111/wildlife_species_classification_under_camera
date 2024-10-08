@@ -1,4 +1,6 @@
 """Frozen-backbone feature extraction (CPU)."""
+from pathlib import Path
+
 import numpy as np
 import timm
 import torch
@@ -17,9 +19,8 @@ def load_backbone(name):
                               pretrained_cfg_overlay={"file": path}, **spec["kwargs"])
     model.eval()
     cfg = timm.data.resolve_data_config({}, model=model)
-    # timm's eval transform centre-crops, which cuts off animals near the
-    # edge of the frame. squash the whole frame to a square instead
-    # tf = timm.data.create_transform(**cfg)
+    # whole frame squashed to a square: animals are often near the edges,
+    # a centre crop would cut them off
     tf = T.Compose([
         T.Resize((C.IMG_SIZE, C.IMG_SIZE), antialias=True),
         T.ToTensor(),
@@ -36,11 +37,28 @@ def load_image(path):
 
 
 @torch.inference_mode()
-def extract(model, tf, files, batch_size=32, log=print):
-    out = []
-    for i in range(0, len(files), batch_size):
-        x = torch.stack([tf(load_image(f)) for f in files[i:i + batch_size]])
-        out.append(model(x).float().numpy())
-        if i % 1024 == 0:
-            log(f"  {i}/{len(files)}")
-    return np.concatenate(out)
+def extract(model, tf, files, batch_size=32, chunk_dir=None, chunk_size=1024, log=print):
+    """Returns an (n, d) float32 array. If chunk_dir is given, finished chunks
+    are saved there and skipped on a rerun."""
+    chunks = []
+    for start in range(0, len(files), chunk_size):
+        cpath = Path(chunk_dir) / f"chunk_{start:06d}.npy" if chunk_dir else None
+        if cpath is not None and cpath.exists():
+            chunks.append(np.load(cpath))
+            continue
+        part = files[start:start + chunk_size]
+        out = []
+        for i in range(0, len(part), batch_size):
+            x = torch.stack([tf(load_image(f)) for f in part[i:i + batch_size]])
+            out.append(model(x).float().numpy())
+        arr = np.concatenate(out)
+        if cpath is not None:
+            np.save(cpath, arr)
+        chunks.append(arr)
+        log(f"  {min(start + chunk_size, len(files))}/{len(files)}")
+    return np.concatenate(chunks)
+
+
+def load_features(backbone, split, role="species"):
+    d = np.load(C.FEAT_DIR / backbone / f"{split}_{role}.npz", allow_pickle=False)
+    return d["image_id"], d["X"]

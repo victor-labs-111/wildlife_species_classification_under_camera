@@ -11,3 +11,5 @@
 - empty frames kept separately as background-only probes
 
 **2024-09-24** the first probe set used id_test empties from any camera; only ~13% came from cameras that are actually in our training subset, so they don't test "familiar background". now: id_val+id_test empties at our training cameras (2/burst), test empties at the test cameras.
+
+**2024-10-03** features: CPU only, so frozen backbone + linear probe. resnet50 (torchvision v2 weights, timm port) and dinov2 vit-s/14, both pinned to hub revisions from before this term. 224px, whole frame squashed (no centre crop).
