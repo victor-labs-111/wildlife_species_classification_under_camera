@@ -4,7 +4,10 @@ from sklearn.metrics import f1_score
 
 
 def macro_f1(y_true, y_pred):
-    return float(f1_score(y_true, y_pred, average="macro", zero_division=0))
+    """Macro-F1 over the classes present in y_true (same convention as the
+    WILDS iWildCam evaluation)."""
+    y_true = np.asarray(y_true)
+    return float(f1_score(y_true, y_pred, labels=np.unique(y_true), average="macro", zero_division=0))
 
 
 def per_class(y_true, y_pred, names):
