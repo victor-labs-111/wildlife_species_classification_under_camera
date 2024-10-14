@@ -18,7 +18,7 @@ def coverage_risk(correct, accepted):
         "accepted": k,
         "wrong_accepted": wrong,
         "coverage": k / n,
-        "selective_risk": wrong / n,
+        "selective_risk": wrong / k,
         # error left over if every reviewed item ends up correct
         "residual_error": wrong / n,
     }
