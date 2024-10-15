@@ -37,3 +37,11 @@ BACKBONES = {
     },
 }
 IMG_SIZE = 224
+
+# linear probe grid (picked on OOD val)
+C_GRID = (0.01, 0.03, 0.1, 0.3, 1.0)
+CLASS_WEIGHT = (None, "balanced")
+
+# review policy: people can look at 20% of images, so accept the
+# 80% the model is most sure about. threshold is frozen on OOD val.
+REVIEW_BUDGET = 0.20

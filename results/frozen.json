@@ -1,0 +1,46 @@
+{
+  "backbone": "dinov2_vits14",
+  "C": 0.01,
+  "class_weight": "balanced",
+  "review_budget": 0.2,
+  "target_coverage": 0.8,
+  "majority_label": 0,
+  "majority_baseline": {
+    "val": {
+      "macro_f1": 0.008232938465496605,
+      "acc": 0.09462586783234765
+    },
+    "id_val": {
+      "macro_f1": 0.01631958350020024,
+      "acc": 0.21879194630872484
+    }
+  },
+  "selected_row": {
+    "backbone": "dinov2_vits14",
+    "C": 0.01,
+    "class_weight": "balanced",
+    "val_macro_f1": 0.5677279376341676,
+    "val_acc": 0.6109539727436359,
+    "id_val_macro_f1": 0.6978351725407301,
+    "id_val_acc": 0.7758389261744967,
+    "fit_seconds": 1.9
+  },
+  "threshold": 0.29934501709765393,
+  "val_at_own_threshold": {
+    "n": 3889,
+    "accepted": 3111,
+    "wrong_accepted": 858,
+    "coverage": 0.7999485728979172,
+    "selective_risk": 0.2757955641272903,
+    "residual_error": 0.22062226793520184
+  },
+  "threshold_from_id_val": 0.3567369360883344,
+  "id_val_at_own_threshold": {
+    "n": 1490,
+    "accepted": 1192,
+    "wrong_accepted": 131,
+    "coverage": 0.8,
+    "selective_risk": 0.1098993288590604,
+    "residual_error": 0.08791946308724832
+  }
+}
