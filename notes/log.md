@@ -15,3 +15,7 @@
 **2024-10-03** features: CPU only, so frozen backbone + linear probe. resnet50 (torchvision v2 weights, timm port) and dinov2 vit-s/14, both pinned to hub revisions from before this term. 224px, whole frame squashed (no centre crop).
 
 **2024-10-15** selection on OOD val only (WILDS recommendation), id_val only reported. first grid C in 0.01..1: best was C=0.01, the edge of the grid.
+
+**2024-10-17** grid down to 1e-4: optimum C=0.001, class_weight balanced, dinov2. val macro-F1 0.575 (resnet50 best 0.544). stronger regularisation helps OOD val and hurts id_val, which is interesting by itself.
+review budget: 20% of images -> accept the 80% most confident. threshold frozen on val: 0.1934.
+**frozen** (results/frozen.json). test features extracted only after this, only for dinov2.

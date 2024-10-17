@@ -1,6 +1,6 @@
 {
   "backbone": "dinov2_vits14",
-  "C": 0.01,
+  "C": 0.001,
   "class_weight": "balanced",
   "review_budget": 0.2,
   "target_coverage": 0.8,
@@ -17,30 +17,30 @@
   },
   "selected_row": {
     "backbone": "dinov2_vits14",
-    "C": 0.01,
+    "C": 0.001,
     "class_weight": "balanced",
-    "val_macro_f1": 0.5677279376341676,
-    "val_acc": 0.6109539727436359,
-    "id_val_macro_f1": 0.6978351725407301,
-    "id_val_acc": 0.7758389261744967,
-    "fit_seconds": 1.9
+    "val_macro_f1": 0.5747215711174553,
+    "val_acc": 0.6078683466186681,
+    "id_val_macro_f1": 0.663477179306801,
+    "id_val_acc": 0.7288590604026846,
+    "fit_seconds": 0.8
   },
-  "threshold": 0.29934501709765393,
+  "threshold": 0.1934163229610871,
   "val_at_own_threshold": {
     "n": 3889,
     "accepted": 3111,
-    "wrong_accepted": 858,
+    "wrong_accepted": 893,
     "coverage": 0.7999485728979172,
-    "selective_risk": 0.2757955641272903,
-    "residual_error": 0.22062226793520184
+    "selective_risk": 0.28704596592735454,
+    "residual_error": 0.22962201079969144
   },
-  "threshold_from_id_val": 0.3567369360883344,
+  "threshold_from_id_val": 0.23282278455904887,
   "id_val_at_own_threshold": {
     "n": 1490,
     "accepted": 1192,
-    "wrong_accepted": 131,
+    "wrong_accepted": 171,
     "coverage": 0.8,
-    "selective_risk": 0.1098993288590604,
-    "residual_error": 0.08791946308724832
+    "selective_risk": 0.14345637583892618,
+    "residual_error": 0.11476510067114094
   }
 }

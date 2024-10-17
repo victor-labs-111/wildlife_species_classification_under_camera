@@ -34,7 +34,7 @@ def main():
                 clf = fit_probe(Xtr, tr.label.values, c, cw)
                 pv, _ = predict(clf, Xva)
                 pi, _ = predict(clf, Xiv)
-                r = {"backbone": bb, "C": c, "class_weight": str(cw),
+                r = {"backbone": bb, "C": c, "class_weight": cw or "none",
                      "val_macro_f1": macro_f1(va.label, pv), "val_acc": float((pv == va.label).mean()),
                      "id_val_macro_f1": macro_f1(iv.label, pi), "id_val_acc": float((pi == iv.label).mean()),
                      "fit_seconds": round(time.time() - t0, 1)}
@@ -57,7 +57,7 @@ def main():
 
     # refit the chosen probe and freeze the threshold on OOD val
     bb, c = best["backbone"], best["C"]
-    cw = None if best["class_weight"] == "None" else best["class_weight"]
+    cw = None if best["class_weight"] == "none" else best["class_weight"]
     tr, Xtr = load_split(bb, "train", subset=sub)
     clf = fit_probe(Xtr, tr.label.values, c, cw)
     target = 1 - C.REVIEW_BUDGET

@@ -39,7 +39,7 @@ BACKBONES = {
 IMG_SIZE = 224
 
 # linear probe grid (picked on OOD val)
-C_GRID = (0.01, 0.03, 0.1, 0.3, 1.0)
+C_GRID = (0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0)
 CLASS_WEIGHT = (None, "balanced")
 
 # review policy: people can look at 20% of images, so accept the
