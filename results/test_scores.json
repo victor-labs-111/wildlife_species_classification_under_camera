@@ -1,0 +1,104 @@
+{
+  "frozen": {
+    "backbone": "dinov2_vits14",
+    "C": 0.001,
+    "class_weight": "balanced",
+    "review_budget": 0.2,
+    "target_coverage": 0.8,
+    "majority_label": 0,
+    "majority_baseline": {
+      "val": {
+        "macro_f1": 0.008232938465496605,
+        "acc": 0.09462586783234765
+      },
+      "id_val": {
+        "macro_f1": 0.01631958350020024,
+        "acc": 0.21879194630872484
+      }
+    },
+    "selected_row": {
+      "backbone": "dinov2_vits14",
+      "C": 0.001,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.5747215711174553,
+      "val_acc": 0.6078683466186681,
+      "id_val_macro_f1": 0.663477179306801,
+      "id_val_acc": 0.7288590604026846,
+      "fit_seconds": 0.8
+    },
+    "threshold": 0.1934163229610871,
+    "val_at_own_threshold": {
+      "n": 3889,
+      "accepted": 3111,
+      "wrong_accepted": 893,
+      "coverage": 0.7999485728979172,
+      "selective_risk": 0.28704596592735454,
+      "residual_error": 0.22962201079969144
+    },
+    "threshold_from_id_val": 0.23282278455904887,
+    "id_val_at_own_threshold": {
+      "n": 1490,
+      "accepted": 1192,
+      "wrong_accepted": 171,
+      "coverage": 0.8,
+      "selective_risk": 0.14345637583892618,
+      "residual_error": 0.11476510067114094
+    }
+  },
+  "splits": {
+    "id_test": {
+      "description": "familiar cameras (ID)",
+      "images": 1943,
+      "cameras": 68,
+      "classes": 22,
+      "macro_f1": 0.6546532738282532,
+      "accuracy": 0.7436953165208441,
+      "majority_baseline_macro_f1": 0.0085995085995086,
+      "majority_baseline_accuracy": 0.1044776119402985,
+      "review_at_frozen_threshold": {
+        "n": 1943,
+        "accepted": 1777,
+        "wrong_accepted": 360,
+        "coverage": 0.914565105506948,
+        "selective_risk": 0.20258863252673046,
+        "residual_error": 0.18528049408131755
+      },
+      "review_at_threshold_from_id_val": {
+        "n": 1943,
+        "accepted": 1634,
+        "wrong_accepted": 246,
+        "coverage": 0.8409675759135358,
+        "selective_risk": 0.15055079559363524,
+        "residual_error": 0.12660833762223367
+      },
+      "aurc": 0.06285738558799231
+    },
+    "test": {
+      "description": "unseen cameras (OOD)",
+      "images": 9789,
+      "cameras": 32,
+      "classes": 22,
+      "macro_f1": 0.6213415981170564,
+      "accuracy": 0.727653488609664,
+      "majority_baseline_macro_f1": 0.01269595231627223,
+      "majority_baseline_accuracy": 0.16232505873940137,
+      "review_at_frozen_threshold": {
+        "n": 9789,
+        "accepted": 9170,
+        "wrong_accepted": 2179,
+        "coverage": 0.9367657574828889,
+        "selective_risk": 0.2376226826608506,
+        "residual_error": 0.22259679231790785
+      },
+      "review_at_threshold_from_id_val": {
+        "n": 9789,
+        "accepted": 8488,
+        "wrong_accepted": 1617,
+        "coverage": 0.8670957196853611,
+        "selective_risk": 0.19050424128180962,
+        "residual_error": 0.16518541219736438
+      },
+      "aurc": 0.0690762303188298
+    }
+  }
+}

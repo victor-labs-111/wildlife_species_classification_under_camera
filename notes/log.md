@@ -19,3 +19,5 @@
 **2024-10-17** grid down to 1e-4: optimum C=0.001, class_weight balanced, dinov2. val macro-F1 0.575 (resnet50 best 0.544). stronger regularisation helps OOD val and hurts id_val, which is interesting by itself.
 review budget: 20% of images -> accept the 80% most confident. threshold frozen on val: 0.1934.
 **frozen** (results/frozen.json). test features extracted only after this, only for dinov2.
+
+**2024-10-24** test once. macro-F1 0.655 ID / 0.621 OOD. surprise: the val threshold accepts 91% / 94% on test instead of 80%. val is a much harder split (acc 0.61) than test (0.73), so confidences are higher on test and the budget isn't used. a threshold is not a budget once the cameras change.
