@@ -16,11 +16,16 @@ import pandas as pd
 
 from camshift import config as C
 from camshift.data import load_subset
-from camshift.metrics import macro_f1, per_class
+from camshift.metrics import camera_bootstrap, macro_f1, per_class
 from camshift.probe import fit_probe, load_split, predict
 from camshift.selective import accept, aurc, coverage_risk, risk_coverage_curve
 
 SPLITS = {"id_test": "familiar cameras (ID)", "test": "unseen cameras (OOD)"}
+
+
+def _risk(df):
+    a = df[df.accepted]
+    return float((~a.correct).mean()) if len(a) else np.nan
 
 
 def main():
@@ -50,6 +55,12 @@ def main():
             "review_at_frozen_threshold": coverage_risk(d.correct, d.accepted),
             "review_at_threshold_from_id_val": coverage_risk(d.correct, accept(conf, frozen["threshold_from_id_val"])),
             "aurc": aurc(d.conf, d.correct),
+            "camera_ci": {
+                "macro_f1": camera_bootstrap(d, lambda g: macro_f1(g.label, g.pred)),
+                "accuracy": camera_bootstrap(d, lambda g: float(g.correct.mean())),
+                "coverage": camera_bootstrap(d, lambda g: float(g.accepted.mean())),
+                "selective_risk": camera_bootstrap(d, _risk),
+            },
         }
         out[s] = r
         curves[s] = risk_coverage_curve(d.conf, d.correct)
@@ -60,6 +71,14 @@ def main():
     preds[["image_id", "split", "camera", "label", "pred", "conf", "correct", "accepted"]].to_csv(
         C.RESULTS / "test_predictions.csv", index=False, float_format="%.5f")
     pd.concat(classes).to_csv(C.RESULTS / "per_class.csv", index=False, float_format="%.4f")
+    cams = preds.groupby(["split", "camera"]).agg(
+        images=("label", "size"), classes=("label", "nunique"), accuracy=("correct", "mean"),
+        coverage=("accepted", "mean"),
+        wrong_accepted=("correct", lambda c: int((~c & preds.loc[c.index, "accepted"]).sum())),
+        accepted=("accepted", "sum")).reset_index()
+    cams["selective_risk"] = np.where(cams.accepted > 0, cams.wrong_accepted / cams.accepted.clip(lower=1), np.nan)
+    cams.to_csv(C.RESULTS / "per_camera.csv", index=False, float_format="%.4f")
+
     with open(C.RESULTS / "test_scores.json", "w") as f:
         json.dump({"frozen": frozen, "splits": out}, f, indent=2)
 

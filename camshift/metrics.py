@@ -21,3 +21,22 @@ def per_class(y_true, y_pred, names):
         rows.append({"label": int(c), "name": names[c], "support": int(t.sum()),
                      "predicted": int(p.sum()), "precision": prec, "recall": rec, "f1": f1})
     return pd.DataFrame(rows)
+
+
+def camera_bootstrap(df, stat, n_boot=1000, seed=0, alpha=0.05):
+    """Percentile interval from resampling whole cameras with replacement.
+
+    df needs a 'camera' column; stat(df) -> float (may return nan)."""
+    rng = np.random.default_rng(seed)
+    groups = {c: g for c, g in df.groupby("camera")}
+    cams = np.array(list(groups))
+    vals = []
+    for _ in range(n_boot):
+        pick = rng.choice(cams, size=len(cams), replace=True)
+        v = stat(pd.concat([groups[c] for c in pick], ignore_index=True))
+        if v is not None and not np.isnan(v):
+            vals.append(v)
+    vals = np.array(vals)
+    lo, hi = np.quantile(vals, [alpha / 2, 1 - alpha / 2])
+    return {"estimate": stat(df), "lo": float(lo), "hi": float(hi), "n_boot_used": int(len(vals)),
+            "n_cameras": int(len(cams))}

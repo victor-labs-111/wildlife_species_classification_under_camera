@@ -21,3 +21,5 @@ review budget: 20% of images -> accept the 80% most confident. threshold frozen 
 **frozen** (results/frozen.json). test features extracted only after this, only for dinov2.
 
 **2024-10-24** test once. macro-F1 0.655 ID / 0.621 OOD. surprise: the val threshold accepts 91% / 94% on test instead of 80%. val is a much harder split (acc 0.61) than test (0.73), so confidences are higher on test and the budget isn't used. a threshold is not a budget once the cameras change.
+
+**2024-10-29** CIs by resampling cameras (camera 288 is 27% of test). per camera selective risk goes up to 0.55 (cam 101).

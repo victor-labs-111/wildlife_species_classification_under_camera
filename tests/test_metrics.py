@@ -1,7 +1,8 @@
 import numpy as np
+import pandas as pd
 import pytest
 
-from camshift.metrics import macro_f1, per_class
+from camshift.metrics import camera_bootstrap, macro_f1, per_class
 
 
 def test_macro_f1_by_hand():
@@ -26,3 +27,16 @@ def test_per_class_support_and_f1():
     assert t.support.tolist() == [2, 2, 1]
     assert t.predicted.tolist() == [2, 3, 0]
     assert t.f1.mean() == pytest.approx(macro_f1(y, p))
+
+
+def test_camera_bootstrap_constant_stat():
+    df = pd.DataFrame({"camera": [1, 1, 2, 3], "x": [1.0, 1.0, 1.0, 1.0]})
+    r = camera_bootstrap(df, lambda g: g.x.mean(), n_boot=50)
+    assert r["lo"] == r["hi"] == r["estimate"] == 1.0
+    assert r["n_cameras"] == 3
+
+
+def test_camera_bootstrap_skips_undefined():
+    df = pd.DataFrame({"camera": [1, 2], "x": [np.nan, 1.0]})
+    r = camera_bootstrap(df, lambda g: g.x.dropna().mean() if g.x.notna().any() else np.nan, n_boot=200)
+    assert 0 < r["n_boot_used"] < 200
