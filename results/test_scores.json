@@ -71,6 +71,14 @@
         "selective_risk": 0.15055079559363524,
         "residual_error": 0.12660833762223367
       },
+      "review_at_batch_quantile": {
+        "n": 1943,
+        "accepted": 1554,
+        "wrong_accepted": 187,
+        "coverage": 0.7997941327843541,
+        "selective_risk": 0.12033462033462033,
+        "residual_error": 0.09624292331446217
+      },
       "aurc": 0.06285738558799231,
       "camera_ci": {
         "macro_f1": {
@@ -101,7 +109,8 @@
           "n_boot_used": 1000,
           "n_cameras": 68
         }
-      }
+      },
+      "random_review_residual_error": 0.23440731988803915
     },
     "test": {
       "description": "unseen cameras (OOD)",
@@ -127,6 +136,14 @@
         "coverage": 0.8670957196853611,
         "selective_risk": 0.19050424128180962,
         "residual_error": 0.16518541219736438
+      },
+      "review_at_batch_quantile": {
+        "n": 9789,
+        "accepted": 7831,
+        "wrong_accepted": 1154,
+        "coverage": 0.7999795689038717,
+        "selective_risk": 0.1473630443110714,
+        "residual_error": 0.11788742466033303
       },
       "aurc": 0.0690762303188298,
       "camera_ci": {
@@ -158,7 +175,8 @@
           "n_boot_used": 1000,
           "n_cameras": 32
         }
-      }
+      },
+      "random_review_residual_error": 0.2551248860403904
     }
   }
 }
