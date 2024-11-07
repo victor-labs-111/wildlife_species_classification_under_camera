@@ -1,0 +1,23 @@
+{
+  "backbone": "dinov2_vits14",
+  "camera_id_probe": {
+    "cameras": 77,
+    "images": 8760,
+    "accuracy": 0.60662100456621,
+    "majority_camera_share": 0.03767123287671233
+  },
+  "camera_prior_baseline_id_test": {
+    "images": 1940,
+    "accuracy": 0.36237113402061855,
+    "macro_f1": 0.246818444697894,
+    "probe_accuracy_same_images": 0.7448453608247423,
+    "probe_agrees_with_prior": 0.37010309278350517
+  },
+  "id_test_errors": {
+    "errors": 495,
+    "share_pred_is_camera_major": 0.21818181818181817,
+    "null_mean": 0.05998686868686869,
+    "null_95": 0.07676767676767676,
+    "p_value": 0.0
+  }
+}
