@@ -25,3 +25,5 @@ review budget: 20% of images -> accept the 80% most confident. threshold frozen 
 **2024-10-29** CIs by resampling cameras (camera 288 is 27% of test). per camera selective risk goes up to 0.55 (cam 101).
 
 **2024-11-07** background: camera id can be read off the frozen features (61% over 77 cameras, majority 4%). "most common species at this camera" alone gets 36% on familiar cameras. 22% of id_test errors are the camera's usual species vs 6% under shuffled cameras.
+
+**2024-11-12** empty frames: 85-87% pass the threshold. unseen cameras: empty-frame prediction = camera's top predicted class 58% vs 21% null.

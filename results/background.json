@@ -1,5 +1,6 @@
 {
   "backbone": "dinov2_vits14",
+  "threshold": 0.1934163229610871,
   "camera_id_probe": {
     "cameras": 77,
     "images": 8760,
@@ -19,5 +20,44 @@
     "null_mean": 0.05998686868686869,
     "null_95": 0.07676767676767676,
     "p_value": 0.0
+  },
+  "empty_frames": {
+    "familiar": {
+      "images": 320,
+      "cameras": 39,
+      "median_conf_empty": 0.2735037905494444,
+      "median_conf_animals": 0.5553942639564229,
+      "accepted_at_threshold": 0.846875,
+      "top_predictions": {
+        "12": 177,
+        "15": 70,
+        "13": 17,
+        "21": 9,
+        "17": 8
+      },
+      "share_pred_is_camera_major": 0.13125,
+      "null_mean": 0.061984375,
+      "null_95": 0.08125,
+      "p_value": 0.0
+    },
+    "unseen": {
+      "images": 555,
+      "cameras": 22,
+      "median_conf_empty": 0.2840981144540479,
+      "median_conf_animals": 0.5485476580510515,
+      "accepted_at_threshold": 0.8738738738738738,
+      "top_predictions": {
+        "12": 198,
+        "3": 139,
+        "15": 63,
+        "13": 28,
+        "20": 26
+      },
+      "share_pred_is_cameras_top_prediction": 0.5837837837837838,
+      "share_pred_is_cameras_top_true_species": 0.3225225225225225,
+      "null_mean": 0.20583423423423422,
+      "null_95": 0.23063063063063063,
+      "p_value": 0.0
+    }
   }
 }
