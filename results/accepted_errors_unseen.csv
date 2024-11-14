@@ -1,0 +1,13 @@
+image_id,split,camera,label,pred,conf,correct,accepted
+887de4e6-21bc-11ea-a13a-137349068a90,test,288,19,9,0.9395,False,True
+8afc8f56-21bc-11ea-a13a-137349068a90,test,287,13,21,0.9379,False,True
+90134bd8-21bc-11ea-a13a-137349068a90,test,287,13,21,0.9370,False,True
+8ce28a46-21bc-11ea-a13a-137349068a90,test,288,9,19,0.8955,False,True
+8d4d94bc-21bc-11ea-a13a-137349068a90,test,58,3,16,0.8381,False,True
+8a078f6a-21bc-11ea-a13a-137349068a90,test,58,3,16,0.8196,False,True
+94ec9f4c-21bc-11ea-a13a-137349068a90,test,289,5,11,0.8150,False,True
+882f020e-21bc-11ea-a13a-137349068a90,test,301,1,0,0.8083,False,True
+9221acd0-21bc-11ea-a13a-137349068a90,test,101,0,1,0.7738,False,True
+8f068cc8-21bc-11ea-a13a-137349068a90,test,289,5,11,0.7354,False,True
+980c1de2-21bc-11ea-a13a-137349068a90,test,270,1,0,0.6884,False,True
+87065030-21bc-11ea-a13a-137349068a90,test,101,0,1,0.6803,False,True

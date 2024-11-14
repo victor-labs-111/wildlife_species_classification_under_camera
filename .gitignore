@@ -7,3 +7,5 @@ __pycache__/
 # dataset (symlink or folder) and extracted features stay local
 data/iwildcam_v2.0
 features
+# contact sheet shows dataset images; regenerate with error_sheet.py
+results/accepted_errors_unseen.png
