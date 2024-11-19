@@ -27,3 +27,5 @@ review budget: 20% of images -> accept the 80% most confident. threshold frozen 
 **2024-11-07** background: camera id can be read off the frozen features (61% over 77 cameras, majority 4%). "most common species at this camera" alone gets 36% on familiar cameras. 22% of id_test errors are the camera's usual species vs 6% under shuffled cameras.
 
 **2024-11-12** empty frames: 85-87% pass the threshold. unseen cameras: empty-frame prediction = camera's top predicted class 58% vs 21% null.
+
+**2024-11-19** error review -> notes/error_review.md. confident mistakes are mostly label issues (two species in frame) and tiny / similar animals.
