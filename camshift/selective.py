@@ -2,14 +2,18 @@
 a person.
 
 coverage       = accepted / total
-selective risk = wrong among accepted / accepted
+selective risk = wrong among accepted / accepted   (undefined if nothing is accepted)
 """
+import math
+
 import numpy as np
 
 
 def coverage_risk(correct, accepted):
     correct = np.asarray(correct, dtype=bool)
     accepted = np.asarray(accepted, dtype=bool)
+    if correct.shape != accepted.shape:
+        raise ValueError("correct and accepted must have the same shape")
     n = len(correct)
     k = int(accepted.sum())
     wrong = int((~correct & accepted).sum())
@@ -17,17 +21,23 @@ def coverage_risk(correct, accepted):
         "n": n,
         "accepted": k,
         "wrong_accepted": wrong,
-        "coverage": k / n,
-        "selective_risk": wrong / k,
+        "coverage": k / n if n else math.nan,
+        # None, not 0: with nothing accepted the risk is undefined
+        "selective_risk": wrong / k if k else None,
         # error left over if every reviewed item ends up correct
-        "residual_error": wrong / n,
+        "residual_error": wrong / n if n else math.nan,
     }
 
 
 def threshold_for_coverage(conf, target):
-    """threshold t so that accepting conf >= t keeps about `target` of the items"""
+    """Smallest threshold t such that accepting conf >= t keeps about
+    `target` of the items (ties can push it a little above)."""
     conf = np.asarray(conf, dtype=float)
-    k = int(np.floor(target * len(conf)))
+    if not 0.0 <= target <= 1.0:
+        raise ValueError("target coverage must be in [0, 1]")
+    k = int(math.floor(target * len(conf)))
+    if k == 0:
+        return math.inf
     return float(np.sort(conf)[::-1][k - 1])
 
 
