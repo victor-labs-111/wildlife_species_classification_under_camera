@@ -1,11 +1,13 @@
-torch
-torchvision
-timm
-huggingface_hub
-wilds
-numpy
-pandas
-scikit-learn
-matplotlib
-pillow
-jupyter
+# python 3.11.9, CPU only
+torch==2.4.1
+torchvision==0.19.1
+timm==1.0.9
+huggingface_hub==0.24.6
+safetensors==0.4.5
+wilds==2.0.0
+numpy==2.1.1
+pandas==2.2.2
+scikit-learn==1.5.1
+matplotlib==3.9.2
+pillow==10.4.0
+pytest==8.3.2
