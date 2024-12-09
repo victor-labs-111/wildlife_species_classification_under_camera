@@ -29,6 +29,15 @@ Frozen on OOD val before test was touched (`results/frozen.json`): **DINOv2 ViT-
 
 **Review policy.** Ranking by confidence works: at every coverage up to 99.9%, accepted predictions are more accurate than average (risk-coverage curves), and confidence-based review leaves less error than random review of the same size. But the *threshold* frozen on val did not hold the *budget*: it accepted 91-94% of test images instead of 80%, because val was harder than test and confidences shifted. So only 6-9% of images went to people, and the accepted error was 20-24%. Ranking each batch and reviewing exactly its bottom 20% (no labels needed) would have given 12-15% risk. A threshold chosen on other cameras is not a budget. One global threshold also does not protect single cameras: at camera 101 more than half of the accepted predictions are wrong.
 
+**Background.** Several signs that the model uses where the picture was taken (`results/background.json`):
+
+* the frozen features identify the camera: 61% accuracy over 77 training cameras (largest camera 4%), with folds grouped by burst
+* "the most common training species at this camera", without looking at the image, gets 36% accuracy / 0.25 macro-F1 on familiar cameras
+* 22% of errors on familiar cameras predict that camera's most common training species, vs 6% when cameras are shuffled
+* empty frames (no animal): 85% (familiar) and 87% (unseen) pass the review threshold as some species. On unseen cameras the species named for an empty frame is the class most often predicted for animals at that camera 58% of the time (shuffled: 21%)
+
+The most *confident* mistakes are a different story (`notes/error_review.md`): mostly two species in one frame with one label, a frame without the labelled animal, tiny animals at night, or ocelot vs jaguar.
+
 ## Data and subset
 
 iWildCam2020-WILDS v2.0, see `data/README.md` (hash, licence, rules). The subset (`data/subset.csv`) was fixed from training labels only, before anything was scored:
@@ -62,7 +71,18 @@ python extract_features.py --backbone dinov2_vits14 --splits train val id_val
 python select_on_val.py
 python extract_features.py --backbone dinov2_vits14 --splits id_test test
 python evaluate.py
+python background_checks.py
+python error_sheet.py
 pytest
 ```
 
 Feature extraction runs at ~13-16 images/s on 2 CPU cores, about 35 minutes per backbone for all splits. `OUTDATED_IGNORE=1` silences the version check that `wilds` tries on import.
+
+## Limitations
+
+* a subset (22 species, <=3 frames per burst), not the full WILDS benchmark, so the numbers are not comparable to the leaderboard
+* frozen features + linear probe only, no fine-tuning (CPU)
+* 224px input: small or distant animals get very small
+* one confidence score (max softmax), no calibration step
+* camera-level intervals with 32 test cameras are wide, and one camera dominates
+* labels are per image but some frames show two species or none of the labelled one
